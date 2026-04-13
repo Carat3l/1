@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <h2 style="text-align: left; margin: 0 0 20px; font-size: 42px;">Register Form</h2>
+    <form action="" method="post" novalidate>
+        <p>
+            <label for="email">Login / email</label><br>
+            <input id="email" name="email" type="email" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="password">Password</label><br>
+            <input id="password" name="password" type="password" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="password_again">Repeat password</label><br>
+            <input id="password_again" name="password_again" type="password" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="surname">Surname</label><br>
+            <input id="surname" name="surname" type="text" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="name">Name</label><br>
+            <input id="name" name="name" type="text" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="age">Age</label><br>
+            <input id="age" name="age" type="number" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="position">Position</label><br>
+            <input id="position" name="position" type="text" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="speciality">Speciality</label><br>
+            <input id="speciality" name="speciality" type="text" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p>
+            <label for="address">Address</label><br>
+            <input id="address" name="address" type="text" style="width: 100%; height: 30px; box-sizing: border-box;">
+        </p>
+        <p><button type="submit">Submit</button></p>
+        {% if message %}
+        <p style="color: {% if message == 'Success' %}#2d7a2d{% else %}#a22{% endif %};">{{ message }}</p>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

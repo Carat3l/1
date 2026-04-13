@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, url_for
+﻿from flask import Flask, redirect, render_template, request, url_for
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -7,6 +7,7 @@ from users import SqlAlchemyBase
 
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "yandexlyceum_secret_key"
 
 
 @app.route("/")
@@ -20,11 +21,23 @@ def works_log():
     Session = sessionmaker(bind=engine)
     session = Session()
 
-    # Ensure metadata is in sync if db is created from models.
     SqlAlchemyBase.metadata.create_all(engine)
 
     jobs = session.query(Jobs).all()
     return render_template("works.html", jobs=jobs, title="Works log")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    message = ""
+    if request.method == "POST":
+        password = request.form.get("password", "")
+        password_again = request.form.get("password_again", "")
+        if password != password_again:
+            message = "Passwords must match"
+        else:
+            message = "Success"
+    return render_template("register.html", title="Registration", message=message)
 
 
 if __name__ == "__main__":
